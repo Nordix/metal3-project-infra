@@ -70,7 +70,6 @@ pipeline {
                 ])
                 /* Pass all the credentials */
                 withCredentials([usernamePassword(credentialsId: 'infra-nordix-artifactory-api-key', usernameVariable: 'RT_USER', passwordVariable: 'RT_TOKEN'),
-                usernamePassword(credentialsId: 'metal3ci_harbor', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASSWORD'),
                 string(credentialsId: 'metal3-clusterctl-github-token', variable: 'GITHUB_TOKEN')]) {
                     /* Fullstack building script */
                     ansiColor('xterm') {

@@ -72,8 +72,6 @@ fi
 
 IRONIC_SIZE_LIMIT_MB=525
 DEV_ENV_REPO_LOCATION="${DEV_ENV_REPO_LOCATION:-/tmp/dib/metal3-dev-env}"
-IMAGE_REGISTRY="registry.nordix.org"
-CONTAINER_IMAGE_REPO="metal3"
 STAGING="${STAGING:-false}"
 METADATA_PATH="/tmp/metadata.txt"
 
@@ -189,7 +187,11 @@ if $ENABLE_BOOTSTRAP_TEST; then
     if $TEST_IN_CI; then
         # shellcheck source=/dev/null
         source "/tmp/vars.sh"
-        export IRONIC_IMAGE="${IMAGE_REGISTRY}/${CONTAINER_IMAGE_REPO}/ironic-image:${IRONIC_TAG}"
+        # metal3-dev-env builds the Ironic image from this ironic-image commit.
+        export BUILD_IRONIC_IMAGE_LOCALLY="true"
+        export IRONIC_IMAGE_REPO
+        export IRONIC_IMAGE_BRANCH
+        export IRONIC_IMAGE_COMMIT="${IRONIC_IMAGE_REPO_COMMIT}"
     fi
     export USE_LOCAL_IPA=true
     export IPA_DOWNLOAD_ENABLED=false
